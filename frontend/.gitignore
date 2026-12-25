@@ -4,3 +4,5 @@ test-results/
 .next-ui/
 ui-test-results/
 .ui-test.lock
+.vercel
+.env*

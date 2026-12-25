@@ -1,6 +1,8 @@
 import type { ProviderCatalogEntry } from "../../../features/admin/core/types";
 import iconManifest from "../../../public/provider-icons/subscription-icons.provenance.json";
-import inventory from "../../../../tools/magpie-subscription-coverage.json";
+// Local copy of tools/magpie-subscription-coverage.json so the fixture builds
+// when only the frontend directory is used as the build context (e.g. Vercel).
+import inventory from "./magpie-subscription-coverage.json";
 
 const nativeCatalogIDs: Record<string, string> = {
   "chatgpt-api": "chatgpt-subscription", claude: "claude-subscription", codex: "openai-codex",
