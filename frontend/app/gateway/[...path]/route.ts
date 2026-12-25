@@ -53,6 +53,11 @@ async function forward(
   request.headers.forEach((value, key) => {
     if (!hopByHopHeaders.has(key.toLowerCase())) headers.set(key, value);
   });
+  // Identify as a server-side proxy instead of forwarding the browser agent,
+  // so tunnels and WAFs on the backend side treat this as machine traffic.
+  headers.set("user-agent", "TokenHub-Console-Proxy/1.0");
+  headers.delete("origin");
+  headers.delete("referer");
 
   const method = request.method.toUpperCase();
   const hasBody = method !== "GET" && method !== "HEAD";
